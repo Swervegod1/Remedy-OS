@@ -1,5 +1,13 @@
 # Remedy OS · AEGIS Home 0.1
 
+## Help fund the next classroom test
+
+Can a learner predict the distance around a can with a ruler and a piece of string? Stemple Media Group is building Remedy OS around activities that start on a phone and continue away from it.
+
+**[Sponsor the pilot or offer a device](https://github.com/Swervegod1/Remedy-OS/issues/1)** · [Try the lesson](https://remedy-os.chaste4442.chatgpt.site/lesson.html) · [Campaign page](https://remedy-os.chaste4442.chatgpt.site) · [Media kit](press/README.md)
+
+We're seeking funding for Android device testing, educator-reviewed lessons and a comparison of active screen time, task completion and next-day recall. The first browser lesson has passed automated tests. On-device results and health benefits remain unverified.
+
 An offline Android and desktop pilot for hands-on learning. [Printable worksheet](out/worksheet.pdf) · [Architecture](docs/REMEDY-AEGIS-S26-Spec.md) · [Test results](verification.txt)
 
 ![Geometry lesson preview](out/home.png)
