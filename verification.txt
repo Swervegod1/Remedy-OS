@@ -1,0 +1,11 @@
+PASS Chromium mobile viewport, self-test, worksheet generation, invalid inputs, practice label, hint, correction, review, vault, reload, rejection, deletion, no HTTP requests
+PASS APK signature, payload match, no INTERNET permission
+UNTESTED Android runtime, ProDesk hardware, sensors, VM, cloud
+
+running 1 test
+test rubric ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+0d4caff2856fc8997879fc765c0c0cb7d487b2dea078577a0085fd7ff78add43  out/AEGIS-Home.apk
+51727937bab31eff23f369aa31cb6f3fa6c3907fb19f510fb19b1015f53f9c2f  web/index.html

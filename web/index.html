@@ -1,0 +1,88 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AEGIS Home · Field notes</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:580px;background:#f6f4eb;color:#202720;font:17px/1.45 system-ui;padding:0 22px 24px}header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}header{padding:16px 0;border-bottom:1px solid}b,.k,small{font: bold 12px monospace;letter-spacing:1.5px;text-transform:uppercase}header b{font-size:16px;letter-spacing:3px}.k{margin:24px 0 12px}h1{font:normal clamp(40px,8vw,52px)/1 Georgia;margin:12px 0;letter-spacing:-1.6px}p{margin:14px 0}button,input,textarea{font:inherit;color:inherit;background:transparent;border:1px solid #979c91;border-radius:8px;padding:12px;width:100%;min-height:46px;margin:5px 0}button{font-weight:600;cursor:pointer}button:active{opacity:.65}.go{background:#202720;color:#fffefa;border-color:#202720}.link{border:0;width:auto;padding:5px 3px;font-size:15px;text-decoration:underline;text-underline-offset:4px}svg{width:100%;display:block;max-height:245px;background:#e7e6db;border-radius:12px}footer{border-top:1px solid;margin-top:16px}aside{padding:14px 0;font-size:15px}label{display:block;margin:10px 0}input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle}input,textarea{background:#ffffff63}#note{font-weight:bold}body.dark{background:#000;color:#bbb}.dark header,.dark footer,.dark #note{display:none}.dark main{padding-top:32vh;text-align:center}article{display:none}canvas{width:100%;background:white;touch-action:none;border:1px solid}td,th{border:1px solid;padding:12px}table{border-collapse:collapse;width:100%}
+@media print{header,footer,main,#note{display:none}article{display:block}body{background:white;color:black;max-width:none}}
+</style>
+<header><b>◒ AEGIS</b><small>Home / Offline</small><button class=link id=apps hidden>Apps</button></header>
+<main></main><div role=status id=note></div><footer><button class=link id=listen>Read aloud</button><button class=link id=save>Vault</button><button class=link id=test>Self-test</button></footer>
+<article><h1>The string test</h1><p>Name ______________________ &nbsp; Date __________</p>
+<p>Take two round cans and a third object. Measure straight across each center. Wrap string once around each rim, then measure the string. Use centimeters throughout. Guess the third wrap before testing it.</p>
+<table><tr><th>Object</th><th>Across</th><th>Around</th><th>Around ÷ across</th></tr><tr><td>A</td><td></td><td></td><td></td></tr><tr><td>B</td><td></td><td></td><td></td></tr><tr><td>C</td><td></td><td></td><td></td></tr></table>
+<p>Prediction for C __________ cm. Actual wrap __________ cm.</p><p>What stays the same as the cans get larger? What could change your measurements?</p><hr><br><hr><br><hr><p>Tomorrow, explain the relationship without notes to a partner.</p></article>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), main=$('main'), say=t=>$('#note').textContent=t, device=window.Device;
+let grade, state={page:'home',tries:0}, before, pass, pending=false;
+const illustration=`<svg viewBox="0 0 360 200" role="img" aria-label="Line drawing of two cans with a string and ruler" stroke="currentColor" fill="none" stroke-width="1.4">
+<defs><pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 0V5" stroke-width=".65"/></pattern><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".65" fill="#999" stroke="none"/></pattern></defs>
+<rect width="360" height="200" fill="url(#dots)" stroke="none"/>
+<g fill="#f6f4eb"><path d="M78 45v90a57 18 0 0 0 114 0V45"/><ellipse cx="135" cy="45" rx="57" ry="18"/><ellipse cx="135" cy="45" rx="50" ry="14"/></g>
+<path d="M78 45q2 12 30 16v91q-30-5-30-17z" fill="url(#lines)" stroke="none"/>
+<path d="M78 126a57 18 0 0 0 114 0M78 54a57 18 0 0 0 114 0M78 90a57 18 0 0 0 114 0M78 94a57 18 0 0 0 114 0C206 71 258 48 325 53" stroke-width="2"/>
+<path d="M78 45H192M40 45h32M40 45v90h32" stroke-dasharray="4 3"/>
+<g fill="#f6f4eb"><path d="M214 104v45a43 15 0 0 0 86 0v-45"/><ellipse cx="257" cy="104" rx="43" ry="15"/><ellipse cx="257" cy="104" rx="37" ry="11"/></g>
+<path d="M214 104q2 10 25 14v45q-23-4-25-14z" fill="url(#lines)" stroke="none"/>
+<g transform="rotate(-6 130 174)"><rect x="40" y="164" width="157" height="18" fill="#f6f4eb"/><path d="M45 168h148" stroke-width="8" stroke-dasharray="1 5"/></g></svg>`;
+function btn(t,f,cls=''){let b=document.createElement('button');b.textContent=t;b.className=cls;b.onclick=f;main.append(b)}
+function view(title,html='',tag='01  /  Field notes'){main.innerHTML='<div class=k>'+tag+'</div><h1>'+title+'</h1>'+html;scrollTo(0,0)}
+function go(page){state.page=page;render()}
+function render(){
+ say('');document.body.className=state.page==='dark'?'dark':'';
+ switch(state.page){
+ case 'home':
+ view('The string test','<p>Can you predict the distance around a can by measuring straight across it?</p>'+illustration+'<aside><b>Gather</b> &nbsp; Two cans, string, ruler &amp; pencil</aside>','Lesson 01   /   Geometry   ·   10 min')
+ btn('Begin fieldwork  →',()=>go('prep'),'go');btn('Print blank worksheet',()=>device?device.printSheet():window.print());break;
+ case 'prep':
+ view('Take it outside the screen.','<p>1. Measure across the center of each lid in cm.</p><p>2. Wrap string once around each rim. Measure the string.</p><p>3. Divide each wrap by its width. What stays the same? Predict a third wrap using only its width.</p><aside>Swap roles with a partner. The next page is black. Let the screen sleep normally or press Power.</aside>');btn('Go dark',()=>go('dark'),'go');btn('Back',()=>go('home'));break;
+ case 'dark':
+ main.innerHTML='<small>Reality mode</small>';btn('I’m back',()=>go('measure'));btn('Pause',()=>go('prep'),'link');break;
+ case 'measure':
+ view('What did you find?','<p>Enter each pair in centimeters.</p>','02 / Evidence')
+ for(let i=0;i<3;i++){main.insertAdjacentHTML('beforeend','<b>'+['Can A','Can B','Third object'][i]+'</b><nav>'+['Across',i===2?'Predicted wrap':'Actual wrap'].map((name,j)=>'<label>'+name+'<input type=number step=any inputmode=decimal min=0 id=n'+(2*i+j)+'></label>').join('')+'</nav>')}
+ for(let i=0;i<6;i++){let el=$('#n'+i);el.value=state.values?.[i]||'';el.oninput=()=>{(state.values??=[])[i]=el.value}}
+ btn('Explain the pattern',()=>{if(!valid())return say('Enter six positive measurements.');go('reason')},'go')
+ btn('Use sensor simulator',()=>{state.fixture=true;state.values=['10','31.4','20','62.8','',''];render()});if(state.fixture)say('Practice readings only. No mastery awarded.');btn('Review instructions',()=>go('prep'),'link');break;
+ case 'reason':
+ view('Teach it back.','<label>How does the wrap change with width? Name a source of error.<textarea rows=3 autocomplete=off></textarea></label><details><summary>Pen scratchpad · temporary</summary><canvas width=800 height=320></canvas></details><label><input type=checkbox> A partner checked my explanation of scaling and measurement error.</label>','03 / Partner review')
+ $('textarea').value=state.explanation||'';$('textarea').oninput=e=>state.explanation=e.target.value;
+ const cv=$('canvas'),ctx=cv.getContext('2d');ctx.lineWidth=4;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(e.offsetX*800/cv.clientWidth,e.offsetY*320/cv.clientHeight)};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){ctx.lineTo(e.offsetX*800/cv.clientWidth,e.offsetY*320/cv.clientHeight);ctx.stroke()}}
+ btn('Check evidence',()=>{let [a,b,c,d,e,f]=state.values.map(Number);
+ if(!state.explanation?.trim())return say('Record your explanation first.');
+ state.score=grade(a,b,c,d,+$('input').checked,e,f);state.tries++;go(state.score>=80?'done':'hint')},'go')
+ btn('Edit readings',()=>go('measure'));break;
+ case 'hint':
+ view('Try one change.',state.tries===1?'<p>Does the ruler pass through the center? Compare the two wrap-to-width ratios.</p>':'<p>Try a larger lid. Mark the string where its ends meet, flatten it and measure again. Ask a partner to review your explanation.</p>','Feedback / '+Math.abs(state.score)+' of 100')
+ btn('Return to fieldwork',()=>go('dark'),'go');btn('Review evidence',()=>go('measure'));break;
+ case 'done':
+ view(state.fixture?'Practice complete':'Lesson complete','<p>The distance around a circle is about 3.14 times its diameter. This ratio is π.</p><p>'+(state.score===80?'Revisit your prediction for the third object. ':'')+'Tomorrow, explain the pattern to a partner without looking.</p><aside>Partner attestation · '+(state.fixture?'Simulated readings':'Manually entered readings')+' · Save in Vault to keep this record.</aside>','Review / '+state.score+' of 100')
+ btn('Save & lock',vault,'go');break;
+ }
+ if(!['dark','home'].includes(state.page))btn('End session',()=>{state={page:'home',tries:0};render()},'link')
+}
+function valid(){return Array.from({length:6},(_,i)=>Number(state.values?.[i])).every(x=>Number.isFinite(x)&&x>0)}
+const enc=new TextEncoder(),slot='aegis1',random=n=>crypto.getRandomValues(new Uint8Array(n))
+async function key(p,salt){let raw=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',iterations:600000,salt,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function openRecord(p){const {s,i,c}=JSON.parse(localStorage.getItem(slot));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(i)},await key(p,new Uint8Array(s)),new Uint8Array(c))))}
+function vault(){
+ if(pending)return; say('');
+ view('Private vault','<p>One encrypted checkpoint on this device. Use a unique passphrase of 12+ characters. No recovery. Closing before saving loses changes.</p><input type=password autocomplete=off placeholder="Passphrase" aria-label="Passphrase">','Local / AES-256')
+ let has=!!localStorage.getItem(slot)
+ function action(label,fn){btn(label,async()=>{if(pending)return;pending=true;let p=$('input').value;try{if(p.length<12)throw Error();await fn(p)}catch{say('Check your passphrase and device storage.')}finally{pending=false}},'go')}
+ if(has)action('Unlock saved session',async p=>{state=await openRecord(p);render()})
+ if(state.page!=='home')action(has?'Replace saved session & lock':'Save checkpoint & lock',async p=>{
+ if(has)await openRecord(p)
+ let s=random(16),i=random(12),c=await crypto.subtle.encrypt({name:'AES-GCM',iv:i},await key(p,s),enc.encode(JSON.stringify(state)))
+ localStorage.setItem(slot,JSON.stringify({s:[...s],i:[...i],c:[...new Uint8Array(c)]}))
+ state={page:'home',tries:0};render();say('Locked. Open Vault to resume.')})
+ if(has)action('Delete saved checkpoint',async p=>{await openRecord(p);localStorage.removeItem(slot);render();say('Checkpoint deleted.')})
+ btn('Back',()=>{if(!pending)render()})
+}
+$('#save').onclick=vault
+if(device){$('#apps').hidden=false;$('#apps').onclick=()=>device.apps()}
+$('#listen').onclick=()=>{let t=main.innerText.slice(0,800);if(device)return device.speak(t);let voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.startsWith('en'));if(!voice)return say('No local English voice available.');let utterance=new SpeechSynthesisUtterance(t);utterance.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(utterance)}
+$('#test').onclick=async()=>{try{const k=await key('sample only',random(16)),iv=random(12),algo={name:'AES-GCM',iv};let v=await crypto.subtle.decrypt(algo,k,await crypto.subtle.encrypt(algo,k,new Uint8Array([42])));if(new Uint8Array(v)[0]!==42||grade(10,31,20,63,1,30,94)!==100||grade(10,20,20,63,1,30,94)>=80)throw Error();localStorage.setItem('probe','ok');localStorage.removeItem('probe');say('PASS · Rust rubric, encryption round trip and storage. Hardware untested.')}catch{say('FAIL · Check WebView, crypto and storage.')}}
+WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABEgJgAnx8AX9gB3x8fHx/fHwBfwMDAgABBAUBcAEBAQUDAQAQBhkDfwFBgIDAAAt/AEGAgMAAC38AQYCAwAALBy0EBm1lbW9yeQIABWdyYWRlAAEKX19kYXRhX2VuZAMBC19faGVhcF9iYXNlAwIK7gECiwEBAX9BACECAkAgAL1C////////////AINC//////////f/AFUNACABRAAAAAAAAAAAZEUNACAARAAAAAAAAAAAZEUNACABvUL///////////8Ag0KAgICAgICA+P8AWQ0AIAEgAKNEGC1EVPshCUCjRAAAAAAAAPC/oJlEjcybmZmZqT9lIQILIAILXwECf0EAIQdBACEIAkAgACABEICAgIAARQ0AQShBACACIAMQgICAgAAiBxshCAsgCEEoQQAgBEEBRiIEG2pBFEEAIAUgBhCAgICAABtqIghBACAIayIIIAcbIAggBBsL'),x=>x.charCodeAt(0))).then(r=>{grade=r.instance.exports.grade;render()}).catch(()=>say('Cannot load rubric. Update your browser or Android WebView.'))
+</script></html>
+
