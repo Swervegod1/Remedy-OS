@@ -1,0 +1,14 @@
+secrets/
+.env*
+*.jks
+*.keystore
+*.pem
+*.key
+*.apk
+*.idsig
+local.properties
+.gradle/
+__pycache__/
+out/*
+!out/home.png
+!out/worksheet.pdf
